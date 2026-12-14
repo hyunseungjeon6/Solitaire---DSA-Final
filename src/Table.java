@@ -1,7 +1,11 @@
 import java.util.Stack;
 
 public class Table implements Game{
-    private Stack<Card> Table = new Stack();
+    private Stack<Card> Table;
+
+    public Table(){
+        this.Table = new Stack<>();
+    }
 
     @Override
     public boolean isValidPlacement() {
@@ -14,12 +18,12 @@ public class Table implements Game{
     }
 
     @Override
-    public void addCard(Card c) {
+    public void addCard(Card c, Object destination) {
 
     }
 
     @Override
-    public Card removeCard() {
+    public Card removeCard(Object origin) {
         return null;
     }
 
