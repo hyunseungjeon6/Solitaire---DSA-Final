@@ -1,3 +1,4 @@
+import java.util.random.*;
 public static void main(String[] args) {
     Table[] tables = new Table[7];
     for (int i = 0; i < tables.length; i++) {
@@ -7,8 +8,8 @@ public static void main(String[] args) {
     for (int i = 0; i < foundations.length; i++) {
         foundations[i] = new Foundation();
     }
-    Stock deck =  new Stock();
-    Stock visible = new Stock();
+    Stock stock =  new Stock();
+    Stock waste = new Stock();
 
     String[] types = {"♠","♣","♡","♢"};
     ArrayList<Card> cards = new ArrayList<>();
@@ -22,6 +23,15 @@ public static void main(String[] args) {
 
         }
     }
-    System.out.println(cards.get(51).toString());
+    Collections.shuffle(cards, new Random());
+    for (int i = 0; i < cards.size(); i++) {
+        System.out.println(cards.get(i).toString());
+    }
+    for (int i = 0; i < tables.length; i++) {
+        for (int j = 0; j<i+1; j++){
+            tables[i].addCard(cards.removeLast());
+            System.out.println(j);
+        }
+    }
 
 }
