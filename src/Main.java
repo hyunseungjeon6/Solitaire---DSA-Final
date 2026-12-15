@@ -3,6 +3,7 @@ public static void main(String[] args) {
     for (int i = 0; i < tables.length; i++) {
         tables[i] = new Table();
     }
-    Card c = new Card("","",0);
+    Card c = new Card("QueenSpades","",0);
     tables[0].addCard(c);
+    System.out.println(tables[0].getTopCard().getName());
 }
