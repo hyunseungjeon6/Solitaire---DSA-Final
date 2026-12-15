@@ -6,7 +6,7 @@ public class Stock implements Game {
     private Queue<Card> stock = new LinkedList<Card>();
 
     @Override
-    public boolean isValidPlacement() {
+    public boolean isValidPlacement(Card c) {
         return false;
     }
 

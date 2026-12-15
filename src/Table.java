@@ -8,17 +8,22 @@ public class Table implements Game{
     }
 
     @Override
-    public boolean isValidPlacement() {
-        return false;
-    }@Override
+    public boolean isValidPlacement(Card c) {
+        return !getTopCard().getColor().equals(c.getColor())&&getTopCard().getValue()==c.getValue()+1;
+    }
 
+    @Override
     public Card getTopCard() {
         return Table.peek();
     }
 
     @Override
     public void addCard(Card c) {
-        Table.push(c);
+        if (isValidPlacement(c)){
+            Table.push(c);
+        }else{
+            System.out.println("Invalid card placement");
+        }
     }
 
     @Override
