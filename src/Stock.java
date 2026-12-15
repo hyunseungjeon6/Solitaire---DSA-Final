@@ -29,6 +29,9 @@ public class Stock implements Game {
 
     @Override
     public Card removeCard(Object origin) {
-        return placedStock.poll();
+        return removeCard(origin);
+    }
+    public Card removeCard(Queue origin){
+        return (Card)origin.poll();
     }
 }
