@@ -4,5 +4,5 @@ public static void main(String[] args) {
         tables[i] = new Table();
     }
     Card c = new Card("","",0);
-    tables[0].addCard(c,tables[0]);
+    tables[0].addCard(c);
 }
