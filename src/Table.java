@@ -8,7 +8,7 @@ public class Table implements Game{
     }
 
     @Override
-    public boolean isValidPlacement() {
+    public boolean isValidPlacement(Card c) {
         return false;
     }@Override
 

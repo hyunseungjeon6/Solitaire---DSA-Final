@@ -1,27 +1,30 @@
 import java.util.Queue;
 import java.util.LinkedList;
-import java.util.Stack;
 
 public class Stock implements Game {
-    private Queue<Card> stock = new LinkedList<Card>();
+    private Queue<Card> Stock;
+
+    public Stock(){
+        this.Stock = new LinkedList<Card>();
+    }
 
     @Override
-    public boolean isValidPlacement() {
+    public boolean isValidPlacement(Card c) {
         return false;
     }
 
     @Override
     public Card getTopCard() {
-        return stock.peek();
+        return Stock.peek();
     }
 
     @Override
     public void addCard(Card c) {
-        stock.offer(c);
+        Stock.offer(c);
     }
 
     @Override
     public Card removeCard() {
-        return stock.poll();
+        return Stock.poll();
     }
 }
