@@ -1,7 +1,6 @@
-public interface Game<T> {
+public interface Game {
     public boolean isValidPlacement();
-    public Card getTopCard(T origin);
-    public void addCard(Card c, T destination);
-    public Card removeCard(T origin);
-    public void moveCard(T origin, T destination);
+    public Card getTopCard();
+    public void addCard(Card c);
+    public Card removeCard();
 }
