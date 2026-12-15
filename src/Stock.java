@@ -4,7 +4,6 @@ import java.util.Stack;
 
 public class Stock implements Game {
     private Queue<Card> stock = new LinkedList<Card>();
-    private Queue<Card> placedStock = new LinkedList<Card>();
 
     @Override
     public boolean isValidPlacement() {
@@ -12,26 +11,17 @@ public class Stock implements Game {
     }
 
     @Override
-    public Card getTopCard(Object origin) {
-        return getTopCard(origin);
-    }
-    public Card getTopCard(Queue origin){
-        return (Card)origin.peek();
+    public Card getTopCard() {
+        return stock.peek();
     }
 
     @Override
-    public void addCard(Card c, Object destination) {
-        addCard(c, destination);
-    }
-    public void addCard(Card c, Queue destination) {
-        destination.offer(stock.peek());
+    public void addCard(Card c) {
+        stock.offer(c);
     }
 
     @Override
-    public Card removeCard(Object origin) {
-        return removeCard(origin);
-    }
-    public Card removeCard(Queue origin){
-        return (Card)origin.poll();
+    public Card removeCard() {
+        return stock.poll();
     }
 }
