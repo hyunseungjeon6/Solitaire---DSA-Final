@@ -3,7 +3,25 @@ public static void main(String[] args) {
     for (int i = 0; i < tables.length; i++) {
         tables[i] = new Table();
     }
-    Card c = new Card("QueenSpades","",0);
-    tables[0].addCard(c);
-    System.out.println(tables[0].getTopCard().getName());
+    Foundation[] foundations = new Foundation[4];
+    for (int i = 0; i < foundations.length; i++) {
+        foundations[i] = new Foundation();
+    }
+    Stock deck =  new Stock();
+    Stock visible = new Stock();
+
+    String[] types = {"♠","♣","♡","♢"};
+    ArrayList<Card> cards = new ArrayList<>();
+    for (int i = 0; i < types.length; i++) {
+        for (int j = 1; j <= 13; j++) {
+            if (i<2){
+                cards.add(new Card(types[i],"Black",j));
+            }else{
+                cards.add(new Card(types[i],"Red",j));
+            }
+
+        }
+    }
+    System.out.println(cards.get(51).toString());
+
 }
