@@ -16,7 +16,6 @@ public class Table implements Game{
     public Card getTopCard(Object origin) {
         return getTopCard(origin);
     }
-
     public Card getTopCard(Stack origin) {
         return (Card) origin.peek();
     }
@@ -25,7 +24,6 @@ public class Table implements Game{
     public void addCard(Card c, Object destination) {
         addCard(c,destination);
     }
-
     public void addCard(Card c, Stack destination) {
         destination.push(c);
     }
@@ -34,16 +32,15 @@ public class Table implements Game{
     public Card removeCard(Object origin) {
         return removeCard(origin);
     }
-
     public Card removeCard(Stack origin) {
         return (Card) origin.pop();
     }
 
     @Override
-    public void moveCard(Card c, Object destination) {
-        moveCard(c,destination);
+    public void moveCard(Object origin, Object destination) {
+        moveCard(origin,destination);
     }
-    public void moveCard(Card c, Stack destination) {
-        destination.push(c);
+    public void moveCard(Stack origin, Stack destination) {
+        destination.push(origin.pop());
     }
 }
