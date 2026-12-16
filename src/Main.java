@@ -49,8 +49,9 @@ public static void main(String[] args) {
        c.setVisiblity(true);
        waste.addCard(c);
     }
-    Scanner scanner = new Scanner(System.in);
+
     while(true){
+        Scanner scanner = new Scanner(System.in);
         printGame(stock,waste,tables,foundations);
         System.out.println("Pick an action: ");
         System.out.println("1. Move card(s) from table to table");
@@ -63,28 +64,66 @@ public static void main(String[] args) {
         switch (choice) {
             case 1:
                 System.out.println("Table to move from (1-7): ");
-                int origin = scanner.nextInt()-1;
+                int origin1 = scanner.nextInt()-1;
                 System.out.println("Number of cards: ");
                 int count = scanner.nextInt();
                 System.out.println("Table to move to (1-7): ");
                 int target = scanner.nextInt()-1;
-                if (tables[origin].size()>count){
+
+                if (tables[origin1].size()>=count){
                     Table temp = new Table();
                     for (int i = 0; i < count; i++) {
-                        temp.addCard(tables[origin].removeCard());
+                        temp.addCard(tables[origin1].removeCard());
                     }
-                    if (tables[target].isValidPlacement(temp.getTopCard())){
+                    if (tables[target].size() == 0){
+                        if (temp.getTopCard().getValue()==13){
+                            for (int i = 0; i < count; i++) {
+                                tables[target].addCard(temp.removeCard());
+                            }
+                            if (tables[origin1].size() != 0){
+                                tables[origin1].getTopCard().setVisiblity(true);
+                            }
+                        }
+                    }else if (tables[target].isValidPlacement(temp.getTopCard())){
                         for (int i = 0; i < count; i++) {
                             tables[target].addCard(temp.removeCard());
                         }
+                        if (tables[origin1].size() != 0){
+                            tables[origin1].getTopCard().setVisiblity(true);
+                        }
                     }else{
                         for (int i = 0; i < count; i++) {
-                            tables[origin].addCard(temp.removeCard());
+                            tables[origin1].addCard(temp.removeCard());
                         }
                         System.out.println("Invalid placement");
                     }
+                }else{
+                    System.out.println("Not enough cards");
                 }
             case 2:
+                System.out.println("Table to move from (1-7): ");
+                int origin2 = scanner.nextInt()-1;
+                boolean found = false;
+                if (tables[origin2].size() == 0){
+                    System.out.println("Table empty");
+                }else{
+                    for (int i = 0; i<foundations.length; i++){
+                        if (foundations[i].isValidPlacement(tables[origin2].getTopCard())){
+                            found = true;
+                            foundations[i].addCard(tables[origin2].removeCard());
+                            if (tables[origin2].size() != 0){
+                                tables[origin2].getTopCard().setVisiblity(true);
+                            }
+                            break;
+                        }
+                    }
+                    if (!found){
+                        System.out.println("Invalid placement");
+                    }
+                }
+
+
+
             case 3:
             case 4:
             case 5:

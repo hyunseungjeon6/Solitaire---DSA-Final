@@ -23,6 +23,9 @@ public class Table implements Game{
      */
     @Override
     public boolean isValidPlacement(Card c) {
+        if (c == null){
+            return false;
+        }
         return !getTopCard().getColor().equals(c.getColor())&&getTopCard().getValue()==c.getValue()+1;
     }
 
@@ -33,6 +36,9 @@ public class Table implements Game{
      */
     @Override
     public Card getTopCard() {
+        if (Table.isEmpty()){
+            return null;
+        }
         return Table.peek();
     }
 
@@ -53,6 +59,9 @@ public class Table implements Game{
      */
     @Override
     public Card removeCard() {
+        if (Table.isEmpty()){
+            return null;
+        }
         return Table.pop();
     }
 
