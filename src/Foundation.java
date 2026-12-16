@@ -74,6 +74,11 @@ public class Foundation implements Game{
         return Foundation.pop();
     }
 
+    /**
+     * Returns size of Foundation.
+     *
+     * @return The size of Foundation object.
+     */
     public int size(){
         return Foundation.size();
     }

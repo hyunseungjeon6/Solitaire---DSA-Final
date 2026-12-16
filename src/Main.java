@@ -91,4 +91,6 @@ public static void printGame(Stock waste, Table[] tables, Foundation[] foundatio
         }
         s = new StringBuilder();
     }
+
+
 }
