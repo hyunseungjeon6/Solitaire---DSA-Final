@@ -18,9 +18,9 @@ public static void main(String[] args) {
     for (int i = 0; i < types.length; i++) {
         for (int j = 1; j <= 13; j++) {
             if (i<2){
-                cards.add(new Card(types[i],"Black",j, false));
+                cards.add(new Card(types[i],"Black",j, true));
             }else{
-                cards.add(new Card(types[i],"Red",j, false));
+                cards.add(new Card(types[i],"Red",j, true));
             }
 
         }
@@ -50,26 +50,45 @@ public static void printGame(Stock waste, Table[] tables, Foundation[] foundatio
 
     System.out.println("Waste: ");
     StringBuilder s = new StringBuilder();
-    for  (int i = 0; i < waste.size(); i++) {
+    Stock temp1 = new Stock();
+    int size1 = waste.size();
+    for  (int i = 0; i < size1; i++) {
         s.append(waste.getTopCard().toString());
+        temp1.addCard(waste.removeCard());
     }
     System.out.println(s);
+    for (int i = 0; i < temp1.size(); i++){
+        waste.addCard(temp1.removeCard());
+    }
     s = new StringBuilder();
+
     System.out.println("Tableau: ");
     for  (int i = 0; i < tables.length; i++) {
-        for  (int j = 0; j < tables[i].size(); j++) {
+        Table temp = new Table();
+        int size = tables[i].size();
+        for  (int j = 0; j < size; j++) {
             s.append(tables[i].getTopCard().toString());
+            temp.addCard(tables[i].removeCard());
         }
         System.out.println(s);
+        for (int k = 0; k < temp.size(); k++){
+            tables[i].addCard(temp.removeCard());
+        }
         s = new StringBuilder();
     }
 
     System.out.println("Foundation: ");
     for  (int i = 0; i < foundations.length; i++) {
-        for  (int j = 0; j < foundations[i].size(); j++) {
+        Foundation temp = new Foundation();
+        int size = foundations[i].size();
+        for  (int j = 0; j < size; j++) {
             s.append(foundations[i].getTopCard().toString());
+            temp.addCard(foundations[i].removeCard());
         }
         System.out.println(s);
+        for (int k = 0; k < temp.size(); k++){
+            foundations[i].addCard(temp.removeCard());
+        }
         s = new StringBuilder();
     }
 }
