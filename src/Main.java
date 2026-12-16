@@ -19,13 +19,14 @@ public static void main(String[] args) {
     for (int i = 0; i < types.length; i++) {
         for (int j = 1; j <= 13; j++) {
             if (i<2){
-                cards.add(new Card(types[i],"Black",j));
+                cards.add(new Card(types[i],"Black",j, false));
             }else{
-                cards.add(new Card(types[i],"Red",j));
+                cards.add(new Card(types[i],"Red",j, false));
             }
 
         }
     }
+
     //randomize
     Collections.shuffle(cards, new Random());
     //print the cards in order
@@ -42,5 +43,4 @@ public static void main(String[] args) {
     for (int i = 0; i < cards.size(); i++) {
         stock.addCard(cards.removeLast());
     }
-    Tester.fourequalsfour();
 }
