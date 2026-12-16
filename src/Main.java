@@ -19,9 +19,9 @@ public static void main(String[] args) {
     for (int i = 0; i < types.length; i++) {
         for (int j = 1; j <= 13; j++) {
             if (i<2){
-                cards.add(new Card(types[i],"Black",j, true));
+                cards.add(new Card(types[i],"Black",j, false));
             }else{
-                cards.add(new Card(types[i],"Red",j, true));
+                cards.add(new Card(types[i],"Red",j, false));
             }
 
         }
@@ -63,18 +63,25 @@ public static void main(String[] args) {
         switch (choice) {
             case 1:
                 System.out.println("Table to move from (1-7): ");
-                int origin = scanner.nextInt();
+                int origin = scanner.nextInt()-1;
                 System.out.println("Number of cards: ");
                 int count = scanner.nextInt();
                 System.out.println("Table to move to (1-7): ");
-                int target = scanner.nextInt();
+                int target = scanner.nextInt()-1;
                 if (tables[origin].size()>count){
                     Table temp = new Table();
                     for (int i = 0; i < count; i++) {
                         temp.addCard(tables[origin].removeCard());
                     }
-                    for (int i = 0; i < count; i++) {
-                        tables[target].addCard(temp.removeCard());
+                    if (tables[target].isValidPlacement(temp.getTopCard())){
+                        for (int i = 0; i < count; i++) {
+                            tables[target].addCard(temp.removeCard());
+                        }
+                    }else{
+                        for (int i = 0; i < count; i++) {
+                            tables[origin].addCard(temp.removeCard());
+                        }
+                        System.out.println("Invalid placement");
                     }
                 }
             case 2:
@@ -102,7 +109,7 @@ public static void printGame(Stock stock, Stock waste, Table[] tables, Foundatio
         temp1.addCard(waste.removeCard());
     }
     System.out.println(s);
-    for (int i = 0; i < temp1.size(); i++){
+    for (int i = 0; i < size1; i++){
         waste.addCard(temp1.removeCard());
     }
     s = new StringBuilder();
@@ -116,7 +123,7 @@ public static void printGame(Stock stock, Stock waste, Table[] tables, Foundatio
             temp.addCard(tables[i].removeCard());
         }
         System.out.println(s);
-        for (int k = 0; k < temp.size(); k++){
+        for (int k = 0; k < size; k++){
             tables[i].addCard(temp.removeCard());
         }
         s = new StringBuilder();
@@ -131,7 +138,7 @@ public static void printGame(Stock stock, Stock waste, Table[] tables, Foundatio
             temp.addCard(foundations[i].removeCard());
         }
         System.out.println(s);
-        for (int k = 0; k < temp.size(); k++){
+        for (int k = 0; k < size; k++){
             foundations[i].addCard(temp.removeCard());
         }
         s = new StringBuilder();
