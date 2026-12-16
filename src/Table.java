@@ -19,11 +19,7 @@ public class Table implements Game{
 
     @Override
     public void addCard(Card c) {
-        if (isValidPlacement(c)){
-            Table.push(c);
-        }else{
-            System.out.println("Invalid card placement");
-        }
+        Table.push(c);
     }
 
     @Override
