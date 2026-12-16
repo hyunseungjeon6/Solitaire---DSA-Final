@@ -30,19 +30,26 @@ public static void main(String[] args) {
     //randomize
     Collections.shuffle(cards, new Random());
 
-    //add specific numbers to tables
+    //add specific number of cards to each table, reveals the last card
     for (int i = 0; i < tables.length; i++) {
         for (int j = 0; j<i+1; j++){
             tables[i].addCard(cards.removeLast());
         }
+        tables[i].getTopCard().setVisiblity(true);
     }
     //add remaining cards to the stock
     for (int i = 0; i < cards.size()-3; i++) {
         stock.addCard(cards.removeLast());
     }
     for (int i = 0; i < 3; i++) {
-        waste.addCard(cards.removeLast());
+        waste.addCard(cards.removeFirst());
     }
+    for (int i = 0; i < 3; i++) {
+       Card c = waste.removeCard();
+       c.setVisiblity(true);
+       waste.addCard(c);
+    }
+    Scanner scanner = new Scanner(System.in);
     while(true){
         printGame(stock,waste,tables,foundations);
         System.out.println("Pick an action: ");
@@ -52,16 +59,24 @@ public static void main(String[] args) {
         System.out.println("4. Move card from waste to foundation");
         System.out.println("5. Shuffle through stock");
         System.out.println("6. Exit");
-        Scanner scanner = new Scanner(System.in);
         int choice = scanner.nextInt();
         switch (choice) {
             case 1:
-                System.out.println("Table to move from: ");
+                System.out.println("Table to move from (1-7): ");
                 int origin = scanner.nextInt();
                 System.out.println("Number of cards: ");
                 int count = scanner.nextInt();
-                System.out.println("Table to move to: ");
+                System.out.println("Table to move to (1-7): ");
                 int target = scanner.nextInt();
+                if (tables[origin].size()>count){
+                    Table temp = new Table();
+                    for (int i = 0; i < count; i++) {
+                        temp.addCard(tables[origin].removeCard());
+                    }
+                    for (int i = 0; i < count; i++) {
+                        tables[target].addCard(temp.removeCard());
+                    }
+                }
             case 2:
             case 3:
             case 4:
