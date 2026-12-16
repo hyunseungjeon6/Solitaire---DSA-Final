@@ -23,23 +23,11 @@ public class Foundation implements Game{
      */
     @Override
     public boolean isValidPlacement(Card c) {
-        if(c.getColor().equals("Red")){
-            if((Foundation.peek().getColor()).equals("Black")){
-                if(c.getValue() == Foundation.peek().getValue() + 1){
-                    return (c.getName().equals(Foundation.peek().getName()));
-                }
-            }
-            else{
-                return false;
-            }
+        if (Foundation.isEmpty()) {
+            return c.getValue() == 1;
         }
-        if(c.getColor().equals("Black")){
-            if((Foundation.peek().getColor()).equals("Red")){
-                return c.getValue() == Foundation.peek().getValue() + 1;
-            }
-            else{
-                return false;
-            }
+        if(c.getValue() == Foundation.peek().getValue() + 1){
+            return (c.getName().equals(Foundation.peek().getName()));
         }
         return false;
     }
@@ -51,6 +39,9 @@ public class Foundation implements Game{
      */
     @Override
     public Card getTopCard() {
+        if  (Foundation.isEmpty()){
+            return null;
+        }
         return Foundation.peek();
     }
 
