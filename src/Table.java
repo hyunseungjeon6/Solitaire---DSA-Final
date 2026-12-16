@@ -56,6 +56,11 @@ public class Table implements Game{
         return Table.pop();
     }
 
+    /**
+     * Returns the size of the Table.
+     *
+     * @return the size of Table object.
+     */
     public int size(){
         return Table.size();
     }

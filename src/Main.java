@@ -72,4 +72,6 @@ public static void printGame(Stock waste, Table[] tables, Foundation[] foundatio
         System.out.println(s);
         s = new StringBuilder();
     }
+
+
 }

@@ -51,6 +51,11 @@ public class Stock implements Game {
         return Stock.poll();
     }
 
+    /**
+     * Returns the size of the Stock.
+     *
+     * @return the size of Stock object
+     */
     public int size(){
         return Stock.size();
     }
