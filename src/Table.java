@@ -55,4 +55,8 @@ public class Table implements Game{
     public Card removeCard() {
         return Table.pop();
     }
+
+    public int size(){
+        return Table.size();
+    }
 }

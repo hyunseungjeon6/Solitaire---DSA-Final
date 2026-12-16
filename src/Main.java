@@ -1,4 +1,3 @@
-import java.util.random.*;
 public static void main(String[] args) {
     //Set up the tables
     Table[] tables = new Table[7];
@@ -29,10 +28,7 @@ public static void main(String[] args) {
 
     //randomize
     Collections.shuffle(cards, new Random());
-    //print the cards in order
-    for (int i = 0; i < cards.size(); i++) {
-        System.out.println(cards.get(i).toString());
-    }
+
     //add specific numbers to tables
     for (int i = 0; i < tables.length; i++) {
         for (int j = 0; j<i+1; j++){
@@ -40,7 +36,40 @@ public static void main(String[] args) {
         }
     }
     //add remaining cards to the stock
-    for (int i = 0; i < cards.size(); i++) {
+    for (int i = 0; i < cards.size()-3; i++) {
         stock.addCard(cards.removeLast());
+    }
+    for (int i = 0; i < 3; i++) {
+        waste.addCard(cards.removeLast());
+    }
+    printGame(waste,tables,foundations);
+}
+
+public static void printGame(Stock waste, Table[] tables, Foundation[] foundations){
+    System.out.println("Stock: ▊");
+
+    System.out.println("Waste: ");
+    StringBuilder s = new StringBuilder();
+    for  (int i = 0; i < waste.size(); i++) {
+        s.append(waste.getTopCard().toString());
+    }
+    System.out.println(s);
+    s = new StringBuilder();
+    System.out.println("Tableau: ");
+    for  (int i = 0; i < tables.length; i++) {
+        for  (int j = 0; j < tables[i].size(); j++) {
+            s.append(tables[i].getTopCard().toString());
+        }
+        System.out.println(s);
+        s = new StringBuilder();
+    }
+
+    System.out.println("Foundation: ");
+    for  (int i = 0; i < foundations.length; i++) {
+        for  (int j = 0; j < foundations[i].size(); j++) {
+            s.append(foundations[i].getTopCard().toString());
+        }
+        System.out.println(s);
+        s = new StringBuilder();
     }
 }

@@ -50,4 +50,8 @@ public class Stock implements Game {
     public Card removeCard() {
         return Stock.poll();
     }
+
+    public int size(){
+        return Stock.size();
+    }
 }

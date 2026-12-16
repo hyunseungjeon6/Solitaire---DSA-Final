@@ -73,4 +73,8 @@ public class Foundation implements Game{
     public Card removeCard() {
         return Foundation.pop();
     }
+
+    public int size(){
+        return Foundation.size();
+    }
 }
