@@ -42,5 +42,5 @@ public static void main(String[] args) {
     for (int i = 0; i < cards.size(); i++) {
         stock.addCard(cards.removeLast());
     }
-
+    Tester.fourequalsfour();
 }
