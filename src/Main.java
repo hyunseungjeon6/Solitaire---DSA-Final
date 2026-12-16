@@ -1,3 +1,4 @@
+import java.util.Scanner;
 public static void main(String[] args) {
     //Set up the tables
     Table[] tables = new Table[7];
@@ -42,14 +43,43 @@ public static void main(String[] args) {
     for (int i = 0; i < 3; i++) {
         waste.addCard(cards.removeLast());
     }
-    printGame(waste,tables,foundations);
+    while(true){
+        printGame(stock,waste,tables,foundations);
+        System.out.println("Pick an action: ");
+        System.out.println("1. Move card(s) from table to table");
+        System.out.println("2. Move card from table to foundation");
+        System.out.println("3. Move card from waste to table");
+        System.out.println("4. Move card from waste to foundation");
+        System.out.println("5. Shuffle through stock");
+        System.out.println("6. Exit");
+        Scanner scanner = new Scanner(System.in);
+        int choice = scanner.nextInt();
+        switch (choice) {
+            case 1:
+                System.out.println("Table to move from: ");
+                int origin = scanner.nextInt();
+                System.out.println("Number of cards: ");
+                int count = scanner.nextInt();
+                System.out.println("Table to move to: ");
+                int target = scanner.nextInt();
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+        }
+    }
 }
 
-public static void printGame(Stock waste, Table[] tables, Foundation[] foundations){
-    System.out.println("Stock: ▊");
-
-    System.out.println("Waste: ");
+public static void printGame(Stock stock, Stock waste, Table[] tables, Foundation[] foundations){
+    System.out.println("Stock: ");
     StringBuilder s = new StringBuilder();
+    for (int i = 0; i < stock.size(); i++) {
+        s.append("▊");
+    }
+    System.out.println(s);
+    System.out.println("Waste: ");
+    s = new StringBuilder();
     Stock temp1 = new Stock();
     int size1 = waste.size();
     for  (int i = 0; i < size1; i++) {
