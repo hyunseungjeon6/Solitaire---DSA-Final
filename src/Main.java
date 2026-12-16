@@ -49,9 +49,8 @@ public static void main(String[] args) {
        c.setVisiblity(true);
        waste.addCard(c);
     }
-
+    Scanner scanner = new Scanner(System.in);
     while(true){
-        Scanner scanner = new Scanner(System.in);
         printGame(stock,waste,tables,foundations);
         System.out.println("Pick an action: ");
         System.out.println("1. Move card(s) from table to table");
@@ -60,15 +59,19 @@ public static void main(String[] args) {
         System.out.println("4. Move card from waste to foundation");
         System.out.println("5. Shuffle through stock");
         System.out.println("6. Exit");
-        int choice = scanner.nextInt();
+        String input = scanner.nextLine();
+        int choice = Integer.parseInt(input);
         switch (choice) {
             case 1:
                 System.out.println("Table to move from (1-7): ");
-                int origin1 = scanner.nextInt()-1;
+                input = scanner.nextLine();
+                int origin1 = Integer.parseInt(input)-1;
                 System.out.println("Number of cards: ");
-                int count = scanner.nextInt();
+                input = scanner.nextLine();
+                int count = Integer.parseInt(input);
                 System.out.println("Table to move to (1-7): ");
-                int target = scanner.nextInt()-1;
+                input = scanner.nextLine();
+                int target = Integer.parseInt(input)-1;
 
                 if (tables[origin1].size()>=count){
                     Table temp = new Table();
@@ -100,16 +103,18 @@ public static void main(String[] args) {
                 }else{
                     System.out.println("Not enough cards");
                 }
+                break;
             case 2:
                 System.out.println("Table to move from (1-7): ");
-                int origin2 = scanner.nextInt()-1;
-                boolean found = false;
+                input = scanner.nextLine();
+                int origin2 = Integer.parseInt(input)-1;
+                boolean found2 = false;
                 if (tables[origin2].size() == 0){
                     System.out.println("Table empty");
                 }else{
                     for (int i = 0; i<foundations.length; i++){
                         if (foundations[i].isValidPlacement(tables[origin2].getTopCard())){
-                            found = true;
+                            found2 = true;
                             foundations[i].addCard(tables[origin2].removeCard());
                             if (tables[origin2].size() != 0){
                                 tables[origin2].getTopCard().setVisiblity(true);
@@ -117,17 +122,50 @@ public static void main(String[] args) {
                             break;
                         }
                     }
-                    if (!found){
+                    if (!found2){
                         System.out.println("Invalid placement");
                     }
                 }
-
-
-
+                break;
             case 3:
+                System.out.println("Table to move to (1-7): ");
+                input = scanner.nextLine();
+                int target3 = Integer.parseInt(input)-1;
+                    if (waste.size() == 0){
+                        System.out.println("Stock empty");
+                    }else if (tables[target3].isValidPlacement(waste.getTopCard())){
+                        tables[target3].addCard(waste.removeCard());
+                        if (stock.size() != 0){
+                            stock.getTopCard().setVisiblity(true);
+                            waste.addCard(stock.removeCard());
+                        }
+                    }
+                break;
             case 4:
+                boolean found4 = false;
+                if (waste.size() == 0){
+                    System.out.println("Stock empty");
+                }else{
+                    for (int i = 0; i<foundations.length; i++){
+                        if (foundations[i].isValidPlacement(waste.getTopCard())){
+                            found4 = true;
+                            foundations[i].addCard(waste.removeCard());
+                            if (stock.size() != 0){
+                                stock.getTopCard().setVisiblity(true);
+                                waste.addCard(stock.removeCard());
+                            }
+                            break;
+                        }
+                    }
+                    if (!found4) {
+                        System.out.println("Invalid placement");
+                    }
+                }
+                break;
             case 5:
+                break;
             case 6:
+                break;
         }
     }
 }
