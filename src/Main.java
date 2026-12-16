@@ -50,7 +50,7 @@ public static void main(String[] args) {
        waste.addCard(c);
     }
     Scanner scanner = new Scanner(System.in);
-    while(true){
+    run: while(true){
         printGame(stock,waste,tables,foundations);
         System.out.println("Pick an action: ");
         System.out.println("1. Move card(s) from table to table");
@@ -132,7 +132,7 @@ public static void main(String[] args) {
                 input = scanner.nextLine();
                 int target3 = Integer.parseInt(input)-1;
                     if (waste.size() == 0){
-                        System.out.println("Stock empty");
+                        System.out.println("Waste empty");
                     }else if (tables[target3].isValidPlacement(waste.getTopCard())){
                         tables[target3].addCard(waste.removeCard());
                         if (stock.size() != 0){
@@ -144,7 +144,7 @@ public static void main(String[] args) {
             case 4:
                 boolean found4 = false;
                 if (waste.size() == 0){
-                    System.out.println("Stock empty");
+                    System.out.println("Waste empty");
                 }else{
                     for (int i = 0; i<foundations.length; i++){
                         if (foundations[i].isValidPlacement(waste.getTopCard())){
@@ -163,9 +163,17 @@ public static void main(String[] args) {
                 }
                 break;
             case 5:
+                if (stock.size() != 0){
+                    stock.getTopCard().setVisiblity(true);
+                    waste.addCard(stock.removeCard());
+                    waste.getTopCard().setVisiblity(false);
+                    stock.addCard(waste.removeCard());
+                }else{
+                    System.out.println("Stock empty");
+                }
                 break;
             case 6:
-                break;
+                break run;
         }
     }
 }
