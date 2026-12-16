@@ -138,6 +138,10 @@ public class Main{
                     int target3 = Integer.parseInt(input)-1;
                     if (waste.size() == 0){
                         System.out.println("Waste empty");
+                    }else if (tables[target3].size() == 0){
+                        if (waste.getTopCard().getValue()==13){
+                            tables[target3].addCard(waste.removeCard());
+                        }
                     }else if (tables[target3].isValidPlacement(waste.getTopCard())){
                         tables[target3].addCard(waste.removeCard());
                         if (stock.size() != 0){
